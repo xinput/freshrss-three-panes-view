@@ -1,0 +1,77 @@
+/*
+ * Three Panes View
+ *
+ * Turns FreshRSS's "Reader view" (#stream.reader) into: feed tree (existing
+ * aside) + article list + reading pane. The reading pane is a fixed column
+ * pinned to the right edge and only rendered once an article is selected
+ * (i.e. FreshRSS has added ".current" to a ".flux"). With no article
+ * selected the pane takes zero space and the list uses the full width.
+ *
+ * Disabled below 841px: the aside becomes an overlay drawer there and
+ * FreshRSS's own single-column reading layout is more appropriate.
+ */
+
+@media (min-width: 841px) {
+	#stream.reader {
+		--tpv-pane-width: clamp(320px, 55vw, 900px);
+	}
+
+	/* Collapsed by default: no pane, list keeps its normal full width. */
+	#stream.reader .flux_content {
+		display: none;
+	}
+
+	/* Reserve room for the fixed pane once an article is open. */
+	#stream.reader.tpv-open {
+		padding-right: var(--tpv-pane-width);
+	}
+
+	#stream.reader .flux.current .flux_content {
+		display: block;
+		position: fixed;
+		top: calc(2.5rem + 2 * var(--frss-padding-top-bottom) + 1px);
+		right: 0;
+		bottom: 0;
+		margin: 0;
+		width: var(--tpv-pane-width);
+		overflow-y: auto;
+		background-color: var(--frss-background-color);
+		border-left: 1px solid var(--frss-border-color);
+		box-shadow: -2px 0 8px var(--frss-box-shadow-color-transparent);
+		z-index: 30;
+	}
+
+	#tpv-close-article {
+		display: none;
+		position: fixed;
+		top: calc(2.5rem + 2 * var(--frss-padding-top-bottom) + 1px);
+		right: 0;
+		width: var(--tpv-pane-width);
+		box-sizing: border-box;
+		padding: 0.5rem 1rem;
+		text-align: right;
+		z-index: 31;
+		pointer-events: none;
+	}
+
+	#stream.reader.tpv-open #tpv-close-article {
+		display: block;
+	}
+
+	#tpv-close-article button {
+		pointer-events: auto;
+		width: 2rem;
+		height: 2rem;
+		border: 1px solid var(--frss-border-color);
+		border-radius: 4px;
+		background-color: var(--frss-background-color);
+		color: inherit;
+		font-size: 1rem;
+		line-height: 1;
+		cursor: pointer;
+	}
+
+	#tpv-close-article button:hover {
+		background-color: var(--frss-background-color-middle);
+	}
+}
