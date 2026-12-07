@@ -21,6 +21,9 @@
 	#stream.reader,
 	#stream.normal.hide_posts {
 		--tpv-pane-width: clamp(320px, 55vw, 900px);
+		/* --tpv-top is measured from header.header by script.js (header height
+		   differs per theme); the calc() is the default theme's value. */
+		--tpv-pane-top: var(--tpv-top, calc(2.5rem + 2 * var(--frss-padding-top-bottom, 0.5rem) + 1px));
 	}
 
 	/* Collapsed by default: no pane, list keeps its normal full width. */
@@ -39,22 +42,28 @@
 	#stream.normal.hide_posts .flux.active .flux_content {
 		display: block;
 		position: fixed;
-		top: calc(2.5rem + 2 * var(--frss-padding-top-bottom) + 1px);
+		top: var(--tpv-pane-top);
 		right: 0;
 		bottom: 0;
 		margin: 0;
 		width: var(--tpv-pane-width);
 		overflow-y: auto;
-		background-color: var(--frss-background-color);
-		border-left: 1px solid var(--frss-border-color);
-		box-shadow: -2px 0 8px var(--frss-box-shadow-color-transparent);
+		background-color: var(--frss-background-color, Canvas);
+		border-left: 1px solid var(--frss-border-color, rgba(128, 128, 128, 0.4));
+		box-shadow: -2px 0 8px var(--frss-box-shadow-color-transparent, rgba(0, 0, 0, 0.15));
 		z-index: 30;
+	}
+
+	/* Focus is moved here programmatically (script.js); the pane itself
+	   needs no ring, its links and buttons keep theirs. */
+	#stream .flux.active .flux_content:focus:not(:focus-visible) {
+		outline: none;
 	}
 
 	#tpv-close-article {
 		display: none;
 		position: fixed;
-		top: calc(2.5rem + 2 * var(--frss-padding-top-bottom) + 1px);
+		top: var(--tpv-pane-top);
 		right: 0;
 		width: var(--tpv-pane-width);
 		box-sizing: border-box;
@@ -73,9 +82,9 @@
 		pointer-events: auto;
 		width: 2rem;
 		height: 2rem;
-		border: 1px solid var(--frss-border-color);
+		border: 1px solid var(--frss-border-color, rgba(128, 128, 128, 0.4));
 		border-radius: 4px;
-		background-color: var(--frss-background-color);
+		background-color: var(--frss-background-color, Canvas);
 		color: inherit;
 		font-size: 1rem;
 		line-height: 1;
@@ -83,6 +92,6 @@
 	}
 
 	#tpv-close-article button:hover {
-		background-color: var(--frss-background-color-middle);
+		background-color: var(--frss-background-color-middle, rgba(128, 128, 128, 0.15));
 	}
 }
