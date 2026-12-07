@@ -4,5 +4,6 @@
 	"description": "Adds a right-hand reading pane to the Reader view and to the Normal view (with 'collapse posts' on). The pane only appears once an article is selected; with nothing selected the article list uses the full width.",
 	"version": "0.2.0",
 	"entrypoint": "ThreePanesView",
-	"type": "user"
+	"type": "user",
+	"homepage": "https://github.com/xinput/freshrss-three-panes-view"
 }

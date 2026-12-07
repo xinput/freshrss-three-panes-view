@@ -19,6 +19,21 @@ the article list uses the full width (no empty third column).
 - Desktop width (≥ 841px). Below that, FreshRSS's own single-column
   layout is used instead — this extension does nothing on mobile.
 
+## Behavior notes
+
+- **Close the pane** with the ✕ button or **Esc**. Closing keeps the
+  article as FreshRSS's current one, so next/previous shortcuts continue
+  from it.
+- Opening an article moves keyboard focus into the pane, so arrow keys and
+  Page Up/Down scroll the article.
+- **Mark articles as read while scrolling** (a FreshRSS reading option): in
+  Reader view the list now shows titles only, so scrolling past a row marks
+  that article read without its content having been on screen. Turn the
+  option off if that is not what you want. Normal view with "collapse
+  posts" already behaved this way.
+- The pane starts right below FreshRSS's header; its height is measured at
+  load and on resize, so it lines up with any theme.
+
 ## Install
 
 ```sh
@@ -50,3 +65,7 @@ view). This extension:
   collapse the pane again.
 
 No FreshRSS core files are modified.
+
+## License
+
+[AGPL-3.0-or-later](LICENSE), same as FreshRSS.
