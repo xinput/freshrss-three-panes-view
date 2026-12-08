@@ -20,6 +20,14 @@
 @media (min-width: 841px) {
 	#stream.reader,
 	#stream.normal.hide_posts {
+		/* FreshRSS sets `container-type: inline-size` on main#stream. That
+		   applies layout containment, which makes #stream the containing
+		   block for position: fixed descendants: the pane would then span
+		   the whole list and scroll away with it. Turning the container off
+		   pins the pane to the viewport again. Only cost: FreshRSS's
+		   container query hiding .dropdown-label in a narrow (< 600px) list
+		   no longer applies. */
+		container-type: normal;
 		--tpv-pane-width: clamp(320px, 55vw, 900px);
 		/* --tpv-top is measured from header.header by script.js (header height
 		   differs per theme); the calc() is the default theme's value. */
